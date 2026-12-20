@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAVIR ATELIER — Bespoke Menswear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121212',
+            surface: '#1A1A1A',
+            ivory: '#F3EFE6',
+            bronze: '#C5A059',
+            muted: '#9A948C'
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #121212;
+      color: #F3EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .editorial-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze selection:text-charcoal">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-charcoal/85 backdrop-blur-md border-b border-ivory/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="editorial-title text-2xl tracking-[0.22em] text-ivory">KAVIR ATELIER</a>
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.2em] text-ivory/80">
+        <a href="#collection" class="hover:text-bronze transition">Collection</a>
+        <a href="#lookbook" class="hover:text-bronze transition">Lookbook</a>
+        <a href="#craft" class="hover:text-bronze transition">Craftsmanship</a>
+        <button onclick="openBookingModal()" class="hover:text-bronze transition">Appointments</button>
+      </nav>
+      <button onclick="toggleCart(true)" class="text-xs uppercase tracking-[0.2em] px-4 py-2 border border-bronze/60 text-bronze hover:bg-bronze hover:text-charcoal transition">
+        Bag (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-end pt-24 pb-16 overflow-hidden">
+    <img src="images/hero-suit.jpg" alt="Kavir Atelier Hero Suit" class="absolute inset-0 w-full h-full object-cover object-top opacity-65" />
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-transparent"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <p class="text-xs uppercase tracking-[0.35em] text-bronze mb-4">Autumn / Winter Tailoring</p>
+      <h1 class="editorial-title text-5xl sm:text-7xl font-normal leading-[1.02] max-w-3xl hero-anim">
+        Quiet Authority, Cut to Measure.
+      </h1>
+      <p class="text-ivory/80 max-w-xl mt-5 text-sm sm:text-base leading-relaxed hero-anim">
+        Architectural silhouettes, Italian wool, and hand-finished details crafted for modern permanence.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4 hero-anim">
+        <a href="#collection" class="px-7 py-3.5 bg-bronze text-charcoal text-xs uppercase tracking-[0.22em] font-medium hover:bg-ivory transition">
+          Explore Collection
+        </a>
+        <button onclick="openBookingModal()" class="px-7 py-3.5 border border-ivory/30 text-ivory text-xs uppercase tracking-[0.22em] hover:border-bronze hover:text-bronze transition">
+          Book Fitting
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection -->
+  <section id="collection" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-bronze mb-2">Capsule Edit</p>
+        <h2 class="editorial-title text-4xl sm:text-5xl">Signature Pieces</h2>
+      </div>
+      <p class="text-sm text-muted max-w-md">Limited atelier runs. Every piece is balanced for shoulder drape, clean lapel roll, and all-day comfort.</p>
+    </div>
+
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Lookbook -->
+  <section id="lookbook" class="py-24 bg-surface border-y border-ivory/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-12">
+        <p class="text-xs uppercase tracking-[0.3em] text-bronze mb-2">Editorial Study</p>
+        <h2 class="editorial-title text-4xl sm:text-5xl">The Lookbook</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="aspect-[4/5] overflow-hidden bg-charcoal">
+          <img src="images/suit-ivory.jpg" alt="Ivory Suit Study" class="w-full h-full object-cover object-top hover:scale-105 transition duration-700" />
+        </div>
+        <div class="aspect-[4/5] overflow-hidden bg-charcoal">
+          <img src="images/lookbook-detail.jpg" alt="Pocket Square and Watch Detail" class="w-full h-full object-cover hover:scale-105 transition duration-700" />
+        </div>
+        <div class="aspect-[4/5] overflow-hidden bg-charcoal">
+          <img src="images/blazer-charcoal.jpg" alt="Charcoal Double Breasted Blazer" class="w-full h-full object-cover object-top hover:scale-105 transition duration-700" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craftsmanship -->
+  <section id="craft" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5">
+        <div class="aspect-[4/5] overflow-hidden bg-surface border border-ivory/10">
+          <img src="images/craft-fabric.jpg" alt="Master Tailor Measuring Shoulder" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-bronze mb-2">Process</p>
+          <h2 class="editorial-title text-4xl sm:text-5xl">Atelier Craftsmanship</h2>
+        </div>
+        <div class="space-y-6 border-l border-bronze/40 pl-6">
+          <div>
+            <span class="text-xs tracking-[0.25em] text-bronze">01 — FABRIC SELECTION</span>
+            <p class="text-ivory/85 mt-1 text-sm leading-relaxed">High-twist virgin wool, brushed cashmere blends, and breathable evening silks sourced for structure.</p>
+          </div>
+          <div>
+            <span class="text-xs tracking-[0.25em] text-bronze">02 — PRECISION CUT</span>
+            <p class="text-ivory/85 mt-1 text-sm leading-relaxed">Chalked by hand with natural shoulder extension and zero stiff fusible lining.</p>
+          </div>
+          <div>
+            <span class="text-xs tracking-[0.25em] text-bronze">03 — HAND FINISHING</span>
+            <p class="text-ivory/85 mt-1 text-sm leading-relaxed">Pick-stitched lapels, horn buttons, and final steam pressing before dispatch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-ivory/10 py-12 text-center text-xs tracking-[0.22em] text-muted uppercase">
+    KAVIR ATELIER — Bespoke Menswear
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/70"></div>
+    <aside class="relative ml-auto h-full w-full max-w-md bg-surface border-l border-ivory/10 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-ivory/10 pb-4">
+          <h3 class="editorial-title text-2xl">Your Bag</h3>
+          <button onclick="toggleCart(false)" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-ivory">Close</button>
+        </div>
+        <div id="cart-items" class="mt-6 space-y-4 max-h-[65vh] overflow-y-auto pr-1"></div>
+      </div>
+      <div class="border-t border-ivory/10 pt-4 space-y-4">
+        <div class="flex justify-between text-sm">
+          <span class="text-muted uppercase tracking-[0.2em]">Total</span>
+          <span id="cart-total" class="text-bronze font-medium">₹0</span>
+        </div>
+        <button onclick="checkoutDemo()" class="w-full py-3.5 bg-bronze text-charcoal text-xs uppercase tracking-[0.22em] font-medium hover:bg-ivory transition">
+          Request Order
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeBookingModal()" class="absolute inset-0 bg-black/75"></div>
+    <div class="relative z-10 w-full max-w-md bg-surface border border-ivory/15 p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="editorial-title text-3xl">Private Fitting</h3>
+        <button onclick="closeBookingModal()" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-ivory">Close</button>
+      </div>
+      <form onsubmit="submitBooking(event)" class="space-y-4 text-sm">
+        <input type="text" required placeholder="Full Name" class="w-full bg-charcoal border border-ivory/15 px-4 py-3 text-ivory focus:outline-none focus:border-bronze" />
+        <input type="tel" required placeholder="Phone / WhatsApp" class="w-full bg-charcoal border border-ivory/15 px-4 py-3 text-ivory focus:outline-none focus:border-bronze" />
+        <input type="date" required class="w-full bg-charcoal border border-ivory/15 px-4 py-3 text-ivory focus:outline-none focus:border-bronze" />
+        <button type="submit" class="w-full py-3.5 bg-bronze text-charcoal text-xs uppercase tracking-[0.22em] font-medium hover:bg-ivory transition">
+          Confirm Request
+        </button>
+      </form>
+      <p id="booking-msg" class="text-xs text-bronze hidden">Fitting request noted. Our atelier team will reach out shortly.</p>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: 'The Obsidian Tuxedo', price: 42000, image: 'images/suit-obsidian.jpg', tag: 'Evening' },
+      { id: 2, name: 'The Ivory Ceremonial Suit', price: 38500, image: 'images/suit-ivory.jpg', tag: 'Tailored' },
+      { id: 3, name: 'Bronze Suede Blazer', price: 26000, image: 'images/blazer-bronze.jpg', tag: 'Outerwear' },
+      { id: 4, name: 'Charcoal Double-Breasted Coat', price: 31500, image: 'images/blazer-charcoal.jpg', tag: 'Outerwear' },
+      { id: 5, name: 'Ivory Poplin Dress Shirt', price: 7800, image: 'images/shirt-ivory.jpg', tag: 'Shirting' },
+      { id: 6, name: 'Midnight Silk Camp Shirt', price: 9400, image: 'images/shirt-midnight.jpg', tag: 'Shirting' }
+    ];
+
+    const cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="group bg-surface border border-ivory/10 overflow-hidden flex flex-col">
+          <div class="aspect-[4/5] overflow-hidden bg-charcoal">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-bronze">${p.tag}</p>
+              <h3 class="editorial-title text-2xl mt-1">${p.name}</h3>
+              <p class="text-sm text-muted mt-1">₹${p.price.toLocaleString('en-IN')}</p>
+            </div>
+            <button onclick="addToCart(${p.id})" class="w-full py-2.5 border border-ivory/25 text-xs uppercase tracking-[0.2em] hover:bg-bronze hover:text-charcoal hover:border-bronze transition">
+              Add to Bag
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN');
+
+      const container = document.getElementById('cart-items');
+      if (!cart.length) {
+        container.innerHTML = '<p class="text-sm text-muted">Your bag is currently empty.</p>';
+        return;
+      }
+      container.innerHTML = cart.map(i => `
+        <div class="flex items-center justify-between gap-3 border-b border-ivory/10 pb-3">
+          <div>
+            <p class="text-sm font-medium">${i.name}</p>
+            <p class="text-xs text-muted">Qty: ${i.qty} × ₹${i.price.toLocaleString('en-IN')}</p>
+          </div>
+          <span class="text-sm text-bronze">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
+
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('booking-msg').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function checkoutDemo() {
+      if (!cart.length) return;
+      alert('Order inquiry prepared. Upload complete and connect your preferred checkout flow when ready.');
+    }
+
+    renderProducts();
+    updateCartUI();
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-anim', { y: 24, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
+  </script>
+</body>
+</html>
